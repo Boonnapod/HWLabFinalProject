@@ -79,7 +79,7 @@ module vga_display (
         end else begin
             if (hactive_d & vactive_d) begin
                 vga_r <= filtered_pixel[11:8];
-                vga_g <= filtered_pixel[7:4];
+                vga_g <= (filtered_pixel[7:4] > 4'd2) ? (filtered_pixel[7:4] - 4'd2) : 4'd0; // reduce green
                 vga_b <= filtered_pixel[3:0];
             end else begin
                 vga_r <= 4'h0;

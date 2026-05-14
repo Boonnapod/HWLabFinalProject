@@ -156,8 +156,8 @@ module ov7670_init (
                 7'd67: get_reg_entry = {8'h6D, 8'h55}; // AWBCTR2
                 7'd68: get_reg_entry = {8'h6E, 8'h11}; // AWBCTR1
                 7'd69: get_reg_entry = {8'h6F, 8'h9F}; // AWBCTR0
-                7'd70: get_reg_entry = {8'h01, 8'h4C}; // BLUE gain (slightly up to reduce green)
-                7'd71: get_reg_entry = {8'h02, 8'h4C}; // RED gain  (slightly up to reduce green)
+                7'd70: get_reg_entry = {8'h01, 8'h50}; // BLUE gain (up to reduce green)
+                7'd71: get_reg_entry = {8'h02, 8'h50}; // RED gain  (up to reduce green)
 
                 default: get_reg_entry = {8'hFF, 8'hFF}; // End marker
             endcase
