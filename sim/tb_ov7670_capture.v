@@ -32,13 +32,12 @@ module tb_ov7670_capture;
     //------------------------------------------------------------------------
     ov7670_capture uut (
         .pclk    (pclk),
-        .rst     (rst),
         .href    (href),
         .vsync   (vsync),
         .d       (d),
-        .wr_addr (wr_addr),
-        .wr_data (wr_data),
-        .wr_en   (wr_en)
+        .addr    (wr_addr),
+        .dout    (wr_data),
+        .we      (wr_en)
     );
 
     //------------------------------------------------------------------------

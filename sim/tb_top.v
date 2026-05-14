@@ -32,7 +32,7 @@ module tb_top;
     wire [3:0] vga_r;
     wire [3:0] vga_g;
     wire [3:0] vga_b;
-    reg  [1:0] sw;
+    reg  [2:0] sw;
 
     // Pull-up on SDA
     pullup (cam_sda);
@@ -125,7 +125,7 @@ module tb_top;
         cam_href  = 0;
         cam_vsync = 0;
         cam_d     = 8'h00;
-        sw        = 2'b00;
+        sw        = 3'b000;
 
         // Wait for MMCM to lock (in real hardware this takes ~100us)
         // In simulation, wait a reasonable time
@@ -181,14 +181,14 @@ module tb_top;
         // Test filter switching
         //--------------------------------------------------------------------
         $display("\n[%0t] Testing filter switch modes...", $time);
-        sw = 2'b01; #10000;
-        $display("  sw=01 (Inversion): vga_r=%b vga_g=%b vga_b=%b", vga_r, vga_g, vga_b);
+        sw = 3'b001; #10000;
+        $display("  sw=001 (Inversion): vga_r=%b vga_g=%b vga_b=%b", vga_r, vga_g, vga_b);
 
-        sw = 2'b10; #10000;
-        $display("  sw=10 (Red only):  vga_r=%b vga_g=%b vga_b=%b", vga_r, vga_g, vga_b);
+        sw = 3'b010; #10000;
+        $display("  sw=010 (Red only):  vga_r=%b vga_g=%b vga_b=%b", vga_r, vga_g, vga_b);
 
-        sw = 2'b11; #10000;
-        $display("  sw=11 (Threshold): vga_r=%b vga_g=%b vga_b=%b", vga_r, vga_g, vga_b);
+        sw = 3'b110; #10000;
+        $display("  sw=110 (Threshold): vga_r=%b vga_g=%b vga_b=%b", vga_r, vga_g, vga_b);
 
         //--------------------------------------------------------------------
         // Generate another frame

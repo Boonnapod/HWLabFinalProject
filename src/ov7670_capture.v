@@ -44,6 +44,19 @@ module ov7670_capture (
             href_prev <= href;
             we        <= 0;  // default: no write
 
+            // Increment position from PREVIOUS write
+            if (we) begin
+                if (x < 319) begin
+                    x <= x + 1;
+                end else begin
+                    x <= 0;
+                    if (y < 239)
+                        y <= y + 1;
+                    else
+                        y <= 0;
+                end
+            end
+
             // Reset phase ทุก href rising edge
             if (href && !href_prev)
                 byte_sel <= 0;
@@ -56,8 +69,6 @@ module ov7670_capture (
                 end else begin
                     // รับ Byte2: [G2 G1 G0 B4 B3 B2 B1 B0]
                     // แปลง RGB565 → RGB444: เอา 4 bits บนของแต่ละ channel
-                    // RGB565: R[4:0]=byte1[7:3], G[5:0]={byte1[2:0],d[7:5]}, B[4:0]=d[4:0]
-                    // RGB444: R[3:0]=R[4:1]=byte1[7:4], G[3:0]=G[5:2]={byte1[2:0],d[7]}, B[3:0]=B[4:1]=d[4:1]
                     dout_reg <= {
                         byte1[7:4],          // R[4:1] → R444 upper 4 bits
                         byte1[2:0], d[7],    // G[5:2] → G444 upper 4 bits
@@ -65,17 +76,6 @@ module ov7670_capture (
                     };
                     we       <= 1;
                     byte_sel <= 0;
-
-                    // Increment position
-                    if (x < 319) begin
-                        x <= x + 1;
-                    end else begin
-                        x <= 0;
-                        if (y < 239)
-                            y <= y + 1;
-                        else
-                            y <= 0;
-                    end
                 end
             end
         end

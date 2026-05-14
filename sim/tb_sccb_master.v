@@ -101,13 +101,13 @@ module tb_sccb_master;
         // Wait for done signal
         wait (done == 1);
         $display("[%0t] Transaction DONE!", $time);
-        $display("Total SCL rising edges: %0d (expected 27: 3 phases x 9 bits)", scl_rising_count);
+        $display("Total SCL rising edges: %0d (expected 28: 27 data + 1 stop)", scl_rising_count);
 
         // Verify expected number of SCL edges
-        if (scl_rising_count == 27)
+        if (scl_rising_count == 28)
             $display("PASS: Correct number of SCL clock cycles");
         else
-            $display("FAIL: Expected 27 SCL rising edges, got %0d", scl_rising_count);
+            $display("FAIL: Expected 28 SCL rising edges, got %0d", scl_rising_count);
 
         // Wait a bit and do a second transaction with different data
         #10000;

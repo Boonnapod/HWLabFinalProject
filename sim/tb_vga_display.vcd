@@ -1,0 +1,211 @@
+$date
+	Wed May 13 20:52:59 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_vga_display $end
+$var wire 4 ! vga_r [3:0] $end
+$var wire 4 " vga_g [3:0] $end
+$var wire 4 # vga_b [3:0] $end
+$var wire 17 $ rd_addr [16:0] $end
+$var reg 1 % clk $end
+$var reg 1 & hactive $end
+$var reg 10 ' hcount [9:0] $end
+$var reg 12 ( rd_data [11:0] $end
+$var reg 1 ) rst $end
+$var reg 3 * sw [2:0] $end
+$var reg 1 + vactive $end
+$var reg 10 , vcount [9:0] $end
+$scope module uut $end
+$var wire 1 % clk $end
+$var wire 1 & hactive $end
+$var wire 10 - hcount [9:0] $end
+$var wire 12 . rd_data [11:0] $end
+$var wire 1 ) rst $end
+$var wire 3 / sw [2:0] $end
+$var wire 1 + vactive $end
+$var wire 10 0 vcount [9:0] $end
+$var wire 17 1 row_offset [16:0] $end
+$var wire 17 2 rd_addr [16:0] $end
+$var wire 12 3 filtered_pixel [11:0] $end
+$var wire 8 4 cam_y [7:0] $end
+$var wire 9 5 cam_x [8:0] $end
+$var reg 1 6 hactive_d $end
+$var reg 1 7 vactive_d $end
+$var reg 4 8 vga_b [3:0] $end
+$var reg 4 9 vga_g [3:0] $end
+$var reg 4 : vga_r [3:0] $end
+$scope module u_filter $end
+$var wire 12 ; pixel_in [11:0] $end
+$var wire 3 < sw [2:0] $end
+$var wire 4 = r_in [3:0] $end
+$var wire 8 > luma_full [7:0] $end
+$var wire 4 ? luma [3:0] $end
+$var wire 4 @ g_in [3:0] $end
+$var wire 4 A b_in [3:0] $end
+$var parameter 4 B THRESHOLD $end
+$var reg 12 C pixel_out [11:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1000 B
+$end
+#0
+$dumpvars
+b0 C
+b0 A
+b0 @
+b0 ?
+b0 >
+b0 =
+b0 <
+b0 ;
+bx :
+bx 9
+bx 8
+x7
+x6
+b0 5
+b0 4
+b0 3
+b0 2
+b0 1
+b0 0
+b0 /
+b0 .
+b0 -
+b0 ,
+0+
+b0 *
+1)
+b0 (
+b0 '
+0&
+0%
+b0 $
+bx #
+bx "
+bx !
+$end
+#20000
+07
+06
+b0 #
+b0 8
+b0 "
+b0 9
+b0 !
+b0 :
+1%
+#40000
+0%
+#60000
+1%
+#80000
+0%
+#100000
+1%
+0)
+#120000
+0%
+#140000
+1%
+#141000
+b1 '
+b1 -
+#142000
+b1 $
+b1 2
+b1 5
+b10 '
+b10 -
+#143000
+b101000000 1
+b1 4
+b101000000 $
+b101000000 2
+b0 5
+b10 ,
+b10 0
+b0 '
+b0 -
+#144000
+b10010101011000000 1
+b11101111 4
+b10010101111111111 $
+b10010101111111111 2
+b100111111 5
+b111011110 ,
+b111011110 0
+b1001111110 '
+b1001111110 -
+#160000
+0%
+#180000
+17
+16
+b111 ?
+b101001011100 3
+b101001011100 C
+b1010 =
+b101 @
+b1110111 >
+b1100 A
+b101001011100 (
+b101001011100 .
+b101001011100 ;
+1+
+1&
+1%
+#200000
+0%
+#220000
+b1100 #
+b1100 8
+b101 "
+b101 9
+b1010 !
+b1010 :
+1%
+#240000
+0%
+#260000
+1%
+#280000
+0%
+#300000
+06
+0&
+1%
+#320000
+0%
+#340000
+b0 #
+b0 8
+b0 "
+b0 9
+b0 !
+b0 :
+1%
+#360000
+0%
+#380000
+1%
+#400000
+0%
+#420000
+1%
+#440000
+0%
+#460000
+1%
+#480000
+0%
+#481000

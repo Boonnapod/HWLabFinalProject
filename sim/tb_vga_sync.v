@@ -72,14 +72,9 @@ module tb_vga_sync;
             if (hcount > max_hcount) max_hcount = hcount;
             if (vcount > max_vcount) max_vcount = vcount;
 
-            // Count hsync low duration per line
-            if (!hsync) hsync_low_count = hsync_low_count + 1;
-
             // Detect end of line (hcount wraps from 799 to 0)
             if (hcount == 10'd0 && !hcount_was_zero) begin
                 line_count = line_count + 1;
-                // Check hactive count for this line (should be 640)
-                // (Only check after first full line)
             end
             hcount_was_zero = (hcount == 10'd0);
 
@@ -137,11 +132,11 @@ module tb_vga_sync;
         //--------------------------------------------------------------------
         // Count hsync low pulses for exactly one line (800 clocks)
         hsync_low_count = 0;
-        @(posedge clk);
+        @(posedge clk); #1;
         // Wait for start of line
         wait (hcount == 0);
         repeat (800) begin
-            @(posedge clk);
+            @(posedge clk); #1;
             if (!hsync) hsync_low_count = hsync_low_count + 1;
         end
         $display("\nhsync low count per line: %0d (expected: 96)", hsync_low_count);
@@ -154,7 +149,7 @@ module tb_vga_sync;
         vsync_low_count = 0;
         wait (vcount == 0 && hcount == 0);
         repeat (525 * 800) begin
-            @(posedge clk);
+            @(posedge clk); #1;
             if (!vsync) vsync_low_count = vsync_low_count + 1;
         end
         // vsync should be low for 2 lines * 800 clocks = 1600 clocks
@@ -171,7 +166,7 @@ module tb_vga_sync;
         hactive_count = 0;
         wait (hcount == 0);
         repeat (800) begin
-            @(posedge clk);
+            @(posedge clk); #1;
             if (hactive) hactive_count = hactive_count + 1;
         end
         $display("\nhactive high count per line: %0d (expected: 640)", hactive_count);
@@ -181,12 +176,12 @@ module tb_vga_sync;
             $display("FAIL: hactive duration = %0d, expected 640", hactive_count);
 
         // Check that active signal is correctly timed
-        @(posedge clk);
+        @(posedge clk); #1;
         $display("\nChecking active region boundaries:");
         $display("  hactive at hcount=0: %b (expected: 1)", hactive);
 
         wait (hcount == 639);
-        @(posedge clk);
+        @(posedge clk); #1;
         $display("  hactive at hcount=640: %b (expected: 0)", hactive);
 
         $display("\n=== VGA Sync Testbench Complete ===");
